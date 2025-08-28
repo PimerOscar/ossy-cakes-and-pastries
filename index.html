@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ossy Cakes & Pastry World</title>
+  <meta name="description" content="Ossy Cakes & Pastry World — delicious cakes, pastries and custom orders." />
+  <link rel="icon" type="image/png" href="lo.png" />
+  <style>
+    /* ---------- Reset & base ---------- */
+    :root{
+      --bg:#fff6f5; --card:#ffffff; --accent:#ff6b6b; --accent-2:#ffb86b; --muted:#6b6b6b; --glass: rgba(255,255,255,0.6);
+      --radius:14px; --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,#fff6f5 0%, #fff0f2 100%); color:#222}
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+
+    /* ---------- Layout ---------- */
+    header{position:sticky; top:0; z-index:50; backdrop-filter: blur(6px); background:linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.5)); border-bottom:1px solid rgba(0,0,0,0.04)}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    .nav{display:flex; gap:18px; align-items:center; justify-content:space-between}
+    .logo{display:flex; gap:12px; align-items:center}
+    .logo .mark{width:48px; height:48px; border-radius:10px; display:grid; place-items:center; font-weight:700; color:white; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 6px 18px rgba(255,107,107,0.18)}
+    nav ul{display:flex; gap:12px; list-style:none; margin:0; padding:0}
+    nav li{padding:8px 12px; border-radius:10px}
+    nav li a{font-weight:600}
+    nav li a.active{background:linear-gradient(90deg,rgba(255,107,107,0.12),rgba(255,184,107,0.08)); color:var(--accent)}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; padding:48px 0}
+    .hero .intro{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7)); padding:28px; border-radius:20px; box-shadow:var(--shadow)}
+    .badge{display:inline-flex; gap:8px; align-items:center; font-weight:700; color:var(--accent)}
+    h1{margin:12px 0 8px; font-size:32px}
+    p.lead{margin:0 0 18px; color:var(--muted)}
+    .hero .cta{display:flex; gap:12px}
+    .btn{background:var(--accent); color:white; border:none; padding:12px 16px; border-radius:12px; cursor:pointer; font-weight:700; box-shadow:0 8px 20px rgba(255,107,107,0.14)}
+    .btn.ghost{background:transparent; color:var(--accent); border:1px solid rgba(255,107,107,0.12)}
+
+    /* ---------- Card examples ---------- */
+    .card{background:var(--card); padding:16px; border-radius:14px; box-shadow:var(--shadow)}
+
+    /* ---------- Products ---------- */
+    .products-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px}
+    .product{border-radius:12px; overflow:hidden; position:relative}
+    .product img{height:180px; object-fit:cover}
+    .product .info{padding:12px}
+    .price{font-weight:800; color:var(--accent)}
+
+    /* ---------- Gallery ---------- */
+    .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+    .gallery-grid img{height:150px; object-fit:cover; width:100%; cursor:pointer; border-radius:8px}
+
+    /* ---------- Forms ---------- */
+    form{display:grid; gap:12px}
+    input,textarea,select{padding:12px; border-radius:10px; border:1px solid rgba(0,0,0,0.08); font-size:15px}
+    textarea{min-height:100px; resize:vertical}
+
+    /* ---------- Footer ---------- */
+    footer{padding:28px 0; color:var(--muted); font-size:14px}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){ .hero{grid-template-columns:1fr} .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+    @media (max-width:560px){ nav ul{display:none} .container{padding:16px} }
+
+    /* ---------- Animations ---------- */
+    .float{animation:floaty 6s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+    .fadein{animation:fadeInUp .7s ease both}
+    @keyframes fadeInUp{0%{opacity:0; transform:translateY(12px)}100%{opacity:1; transform:none}}
+
+    /* ---------- Modal & Lightbox ---------- */
+    .modal-backdrop{position:fixed; inset:0; display:grid; place-items:center; background:rgba(0,0,0,0.45); z-index:200}
+    .modal{width:min(920px,96%); background:white; padding:18px; border-radius:14px}
+
+    /* ---------- small niceties ---------- */
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; border:1px dashed rgba(0,0,0,0.06); font-weight:700}
+    .row{display:flex; gap:12px}
+    .col{flex:1}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="mark">OC</div>
+        <div>
+          <div style="font-weight:800">Ossy Cakes & Pastry World</div>
+          <small style="color:var(--muted)">Handmade delights • Nebbi District (Ug)</small>
+        </div>
+      </div>
+      <nav>
+        <ul id="main-nav">
+          <li><a href="#home" data-target="home" class="active">Home</a></li>
+          <li><a href="#about" data-target="about">About Us</a></li>
+          <li><a href="#products" data-target="products">Our Products</a></li>
+          <li><a href="#gallery" data-target="gallery">Gallery</a></li>
+          <li><a href="#contact" data-target="contact">Contact Us</a></li>
+          <li><a href="#order" data-target="order">Order</a></li>
+          <li><a href="#feedback" data-target="feedback">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <!-- HOME -->
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="intro card fadein">
+          <div class="badge">Fresh Today</div>
+          <h1>Welcome to Ossy Cakes & Pastry World</h1>
+          <p class="lead">Beautifully baked cakes, pastries, and custom creations for every celebration. Order online for pickup or delivery.</p>
+          <div class="hero-stats row">
+            <div class="card" style="flex:1; text-align:center">
+              <div style="font-size:20px; font-weight:800">50+</div>
+              <div style="color:var(--muted)">Happy customers</div>
+            </div>
+            <div class="card" style="flex:1; text-align:center">
+              <div style="font-size:20px; font-weight:800">40+</div>
+              <div style="color:var(--muted)">Custom cakes</div>
+            </div>
+          </div>
+          <div style="margin-top:16px" class="cta">
+            <button class="btn" onclick="navigateTo('order')">Order Now</button>
+            <button class="btn ghost" onclick="navigateTo('products')">View Products</button>
+          </div>
+        </div>
+
+        <div class="card center floaty" style="padding:18px;">
+          <img src="as.jpg" alt="cakes" style="border-radius:12px; height:340px; width:100%; object-fit:cover">
+          <div style="margin-top:12px; font-weight:800">Freshly baked, delightfully decorated</div>
+          <div style="color:var(--muted); font-size:14px">Baked daily — pick up or doorstep delivery available.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page" style="display:none">
+      <div class="card fadein">
+        <h2>About Ossy Cakes & Pastry World</h2>
+        <p style="color:var(--muted)">Still starting as a small family bakery, Ossy Cakes & Pastry World is still starting to grow into a beloved local destination for birthdays, weddings and corporate events. We bake with passion, source quality ingredients, and love adding a personal touch to every order.</p>
+        <div class="row" style="margin-top:12px">
+          <div class="card col">
+            <h3>Our Promise</h3>
+            <p class="muted">Fresh ingredients, thoughtful designs, on-time pickup & delivery.</p>
+          </div>
+          <div class="card col">
+            <h3>Custom Orders</h3>
+            <p class="muted">Tell us your theme and we'll bring it to life — from flavor to final decoration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="page" style="display:none">
+      <h2>Our Products</h2>
+      <p style="color:var(--muted)">Click a product to add to your order.</p>
+      <div class="products-grid" style="margin-top:12px">
+        <!-- product card repeated -->
+        <article class="product card" data-name="Classic Chocolate Cake" data-price="35000">
+          <img src="choco.jpg" alt="chocolate cake">
+          <div class="info">
+            <div style="display:flex; justify-content:space-between"><strong>Classic Chocolate Cake</strong><div class="price">UGX 35,000</div></div>
+            <div style="color:var(--muted); font-size:13px">Rich chocolate sponge layered with ganache.</div>
+            <div style="margin-top:10px; display:flex; gap:8px">
+              <button class="btn" onclick="addToOrder(this)">Add</button>
+              <button class="btn ghost" onclick="openQuickView(this)">Quick View</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product card" data-name="Vanilla Celebration Cake" data-price="32000">
+          <img src="vani.jfif" alt="vanilla cake">
+          <div class="info">
+            <div style="display:flex; justify-content:space-between"><strong>Vanilla Celebration Cake</strong><div class="price">UGX 32,000</div></div>
+            <div style="color:var(--muted); font-size:13px">Light sponge with vanilla buttercream.</div>
+            <div style="margin-top:10px; display:flex; gap:8px">
+              <button class="btn" onclick="addToOrder(this)">Add</button>
+              <button class="btn ghost" onclick="openQuickView(this)">Quick View</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product card" data-name="Assorted Pastries Box" data-price="18000">
+          <img src="pa.jpg" alt="pastries">
+          <div class="info">
+            <div style="display:flex; justify-content:space-between"><strong>Assorted Pastries Box</strong><div class="price">UGX 18,000</div></div>
+            <div style="color:var(--muted); font-size:13px">A selection of our best pastries (6 pieces).</div>
+            <div style="margin-top:10px; display:flex; gap:8px">
+              <button class="btn" onclick="addToOrder(this)">Add</button>
+              <button class="btn ghost" onclick="openQuickView(this)">Quick View</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product card" data-name="Red Velvet Deluxe" data-price="40000">
+          <img src="redv.webp" alt="red velvet">
+          <div class="info">
+            <div style="display:flex; justify-content:space-between"><strong>Red Velvet Deluxe</strong><div class="price">UGX 40,000</div></div>
+            <div style="color:var(--muted); font-size:13px">Classic red velvet with cream cheese frosting.</div>
+            <div style="margin-top:10px; display:flex; gap:8px">
+              <button class="btn" onclick="addToOrder(this)">Add</button>
+              <button class="btn ghost" onclick="openQuickView(this)">Quick View</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="page" style="display:none">
+      <h2>Gallery</h2>
+      <p style="color:var(--muted)">Click any image to enlarge.</p>
+      <div class="gallery-grid" style="margin-top:12px">
+        <img src="BD.jpg" alt="gallery1" onclick="openLightbox(this)">
+        <img src="we.jpg" alt="gallery2" onclick="openLightbox(this)">
+        <img src="bb.jfif" alt="gallery3" onclick="openLightbox(this)">
+        <img src="by.jpg" alt="gallery4" onclick="openLightbox(this)">
+        <img src="str.webp" alt="gallery5" onclick="openLightbox(this)">
+        <img src="pe.webp" alt="gallery6" onclick="openLightbox(this)">
+        <img src="pa.jpg" alt="gallery7" onclick="openLightbox(this)">
+        <img src="pp.jfif" alt="gallery8" onclick="openLightbox(this)">
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page" style="display:none">
+      <h2>Contact Us</h2>
+      <div class="row" style="margin-top:12px">
+        <div class="card col">
+          <h3>Get in touch</h3>
+          <p style="color:var(--muted)">Phone: +256 782986145<br>Email: pimeroscar2@gmail.com<br>Address: Market street, Nebbi (Ug)</p>
+          <div style="margin-top:12px">
+            <form id="contact-form" onsubmit="handleContact(event)">
+              <input name="name" placeholder="Your name" required>
+              <input name="email" type="email" placeholder="Email" required>
+              <textarea name="message" placeholder="How can we help?" required></textarea>
+              <div style="display:flex; gap:8px"><button class="btn">Send Message</button><button type="button" class="btn ghost" onclick="navigateTo('feedback')">Give Feedback</button></div>
+            </form>
+          </div>
+        </div>
+        <div class="card col center">
+          <h3>Opening Hours</h3>
+          <p style="color:var(--muted)">Mon - Sat: 8:00 AM - 7:00 PM<br>Sun: Closed</p>
+          <div style="margin-top:12px"><div class="pill">Pickup • Delivery</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="order" class="page" style="display:none">
+      <h2>Place an Order</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="order-form" onsubmit="handleOrder(event)">
+          <div class="row">
+            <input name="fullname" placeholder="Full name" required>
+            <input name="phone" placeholder="Phone" required>
+          </div>
+          <div class="row">
+            <select name="product" required>
+              <option value="">-- Select product --</option>
+            </select>
+            <input name="quantity" type="number" placeholder="Quantity" min="1" value="1" required>
+          </div>
+          <div class="row">
+            <input name="date" type="date" required>
+            <select name="method"><option>Pickup</option><option>Delivery</option></select>
+          </div>
+          <textarea name="notes" placeholder="Order notes (flavors, message on cake, address if delivery)"></textarea>
+          <div style="display:flex; gap:8px"><button class="btn">Submit Order</button><button type="button" class="btn ghost" onclick="clearOrder()">Clear</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="feedback" class="page" style="display:none">
+      <h2>Feedback</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="feedback-form" onsubmit="handleFeedback(event)">
+          <input name="name" placeholder="Your name">
+          <input name="email" placeholder="Email">
+          <label>Rating</label>
+          <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          <textarea name="message" placeholder="Tell us about your experience"></textarea>
+          <div style="display:flex; gap:8px"><button class="btn">Send Feedback</button><button type="button" class="btn ghost" onclick="openReviews()">See Reviews</button></div>
+        </form>
+      </div>
+    </section>
+
+    <footer style="margin-top:28px">
+      <div class="card center">
+        <div style="font-weight:700">Ossy Cakes & Pastry World</div>
+        <div style="color:var(--muted); margin-top:6px">&copy; <span id="year"></span> All rights reserved</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Templates: Quick view modal & lightbox -->
+  <div id="modal-root"></div>
+
+  <script>
+    // --- Basic routing: show only the selected section ---
+    const pages = document.querySelectorAll('.page')
+    function navigateTo(id){
+      location.hash = id
+      showPage(id)
+    }
+    function showPage(id){
+      pages.forEach(p => p.style.display = p.id === id ? '' : 'none')
+      document.querySelectorAll('#main-nav a').forEach(a => a.classList.toggle('active', a.dataset.target === id))
+    }
+    // init route
+    function initRoute(){
+      const target = location.hash.replace('#','') || 'home'
+      showPage(target)
+    }
+    window.addEventListener('hashchange', initRoute)
+    initRoute()
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear()
+
+    // Populate products select from product cards
+    function populateProductSelect(){
+      const sel = document.querySelector('#order-form select[name=product]')
+      document.querySelectorAll('.product').forEach(p => {
+        const name = p.dataset.name
+        const price = p.dataset.price
+        const opt = document.createElement('option')
+        opt.value = name
+        opt.textContent = `${name} — UGX ${Number(price).toLocaleString()}`
+        sel.appendChild(opt)
+      })
+    }
+    populateProductSelect()
+
+    // Order handling (client-side). Replace with server endpoint as needed.
+    function handleOrder(e){
+      e.preventDefault()
+      const f = Object.fromEntries(new FormData(e.target).entries())
+      // basic client validation
+      if(!f.fullname || !f.phone || !f.product) return alert('Please complete required fields')
+      // save to localStorage for now
+      const orders = JSON.parse(localStorage.getItem('ossy_orders')||'[]')
+      orders.push({...f, id:Date.now()})
+      localStorage.setItem('ossy_orders', JSON.stringify(orders))
+      showModal('Order received!', `Thank you ${f.fullname}. Your order for ${f.quantity} x ${f.product} has been recorded. We'll contact you on ${f.phone}.`)
+      e.target.reset()
+    }
+    function clearOrder(){ document.getElementById('order-form').reset() }
+
+    // Contact
+    function handleContact(e){
+      e.preventDefault()
+      const f = Object.fromEntries(new FormData(e.target).entries())
+      showModal('Message sent', `Thanks ${f.name || ''}. We'll reply to ${f.email || 'your email'}.`)
+      e.target.reset()
+    }
+
+    // Feedback
+    function handleFeedback(e){
+      e.preventDefault()
+      const f = Object.fromEntries(new FormData(e.target).entries())
+      const fb = JSON.parse(localStorage.getItem('ossy_feedback')||'[]')
+      fb.push({...f, id:Date.now()})
+      localStorage.setItem('ossy_feedback', JSON.stringify(fb))
+      showModal('Thanks for your feedback', 'We appreciate your time and will use your feedback to improve.')
+      e.target.reset()
+    }
+    function openReviews(){
+      const fb = JSON.parse(localStorage.getItem('ossy_feedback')||'[]')
+      if(!fb.length) return showModal('No reviews yet', 'Be the first to leave feedback!')
+      const list = fb.slice().reverse().map(x=>`<div style="margin-bottom:8px"><strong>${x.name||'Anonymous'}</strong> — rating ${x.rating || 'N/A'}<div style="color:var(--muted)">${(x.message||'')}</div></div>`).join('')
+      showModal('Customer reviews', list, true)
+    }
+
+    // Quick view
+    function openQuickView(btn){
+      const card = btn.closest('.product')
+      const name = card.dataset.name
+      const price = Number(card.dataset.price).toLocaleString()
+      const img = card.querySelector('img').src
+      showModal(name, `<div style='display:flex;gap:12px'><img src="${img}" style='width:140px; height:120px; object-fit:cover; border-radius:8px'><div><div style='font-weight:800'>UGX ${price}</div><div style='color:var(--muted)'>Delicious & freshly made.</div><div style='margin-top:8px'><button class='btn' onclick="addToOrderName('${name.replace(/'/g,'\'')}')">Add to order</button></div></div></div>`, true)
+    }
+    function addToOrderName(name){
+      const sel = document.querySelector('#order-form select[name=product]')
+      sel.value = name
+      navigateTo('order')
+      closeModal()
+    }
+    function addToOrder(btn){
+      const card = btn.closest('.product')
+      const name = card.dataset.name
+      addToOrderName(name)
+    }
+
+    // Lightbox
+    function openLightbox(img){
+      const root = document.getElementById('modal-root')
+      root.innerHTML = `<div class=\"modal-backdrop\" onclick=\"closeModal()\"><div class=\"modal\" onclick=\"event.stopPropagation()\"><img src=\"${img.src}\" style=\"width:100%; height:auto; border-radius:10px\"></div></div>`
+    }
+
+    // Generic modal
+    function showModal(title, html, allowClose=true){
+      const root = document.getElementById('modal-root')
+      root.innerHTML = `<div class=\"modal-backdrop\" onclick=\"${allowClose? 'closeModal()':'null'}\"><div class=\"modal\" onclick=\"event.stopPropagation()\"><h3>${title}</h3><div style=\"margin-top:6px\">${html}</div><div style=\"margin-top:12px; text-align:right\"><button class=\"btn\" onclick=\"closeModal()\">Close</button></div></div></div>`
+    }
+    function closeModal(){ document.getElementById('modal-root').innerHTML = '' }
+
+    // Init image placeholders to avoid mixed-content issues in some hosting setups
+    document.querySelectorAll('img').forEach(img=>{
+      if(!img.src) img.src=''
+    })
+
+    // small accessibility: navigate via nav links
+    document.querySelectorAll('#main-nav a').forEach(a=> a.addEventListener('click', e=>{ e.preventDefault(); navigateTo(a.dataset.target) }))
+
+    // Quick animation: fade in currently visible section
+    function animateVisible(){
+      document.querySelectorAll('.page').forEach(p=> p.classList.remove('fadein'))
+      const id = (location.hash.replace('#','') || 'home')
+      const el = document.getElementById(id)
+      if(el) el.classList.add('fadein')
+    }
+    window.addEventListener('hashchange', animateVisible)
+    animateVisible()
+
+    // Optional: send orders to server - placeholder function (NOT called)
+    async function sendToServer(payload){
+      // Example: await fetch('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)})
+    }
+  </script>
+</body>
+</html>
